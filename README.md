@@ -1,71 +1,79 @@
-# User Provides Csv
+# Csv To Task
 
 [中文版](./README_zh.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.1-blue)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-1.0-blue)](SKILL.md)
 
-> user provides CSV rows and needs to convert them into structured tasks with status tracking
+> Converts CSV rows into structured, trackable task objects — Jira tickets, Markdown checklists, or JSON arrays
 
 ## What Problem This Solves
 
-Brief paragraph explaining the specific engineering problem this skill solves.
-When triggered: [trigger condition].
+User has a spreadsheet or CSV export and needs to turn each row into a task they can actually track — assign, prioritize, set due dates. This skill maps CSV columns to task fields (title, assignee, priority, due date) and outputs in the format they need.
+
+**When triggered:** CSV data + task/todo/ticket creation intent.
 
 ## Features
 
-- Feature 1
-- Feature 2
-- Feature 3
+- **Automatic field mapping** — detects column names and maps them to task attributes (title from first text col, assignee from name col, priority from P0-P3 or H/M/L)
+- **Multi-format output** — Markdown checklist, Jira-style tickets, JSON array, or CSV with new columns
+- **Handles incomplete data** — marks missing assignees as "unassigned", missing priority as "normal"
+- **Preserves all original data** — every row becomes exactly one task, no silent drops
 
 ## Quick Start
 
-### Installation
-
 ```bash
 # Via ClawHub
-clawhub install User Provides Csv
+clawhub install csv-to-task
 
 # Or manually
-cp -r User Provides Csv ~/.openclaw/skills/
+cp -r csv-to-task ~/.openclaw/skills/
 ```
 
 ### Usage
 
-```bash
-# Mode 1
-clawhub run User Provides Csv --mode read
-
-# Mode 2
-clawhub run User Provides Csv --mode write --input ./data.json
 ```
+/csv-to-task
+```
+
+Paste CSV and ask "convert to tasks" — specify format (Jira, Markdown, JSON).
+
+```
+/csv-to-task/estimate
+```
+
+Adds time or complexity estimates to each task for sprint planning.
+
+## Modes
+
+| Mode | Description |
+|------|-------------|
+| `/csv-to-task` | Default — converts CSV rows to task objects in specified format |
+| `/csv-to-task/estimate` | Adds time/complexity estimates to each task |
+
+## Examples
+
+| Scenario | Output |
+|----------|--------|
+| 10 rows, no status column | All tasks marked "todo" with note "no status column found" |
+| Priority in P0-P3 format | Correctly mapped to task priority |
+| Title column 200 chars | Full title kept, summarized in description field |
+| 3 rows with no assignee | "unassigned" for each, no invented names |
 
 ## Directory Structure
 
 ```
-User Provides Csv/
+csv-to-task/
 ├── SKILL.md          # Entry point
-├── LICENSE           # MIT
-├── README.md         # This file
-├── README_zh.md      # Chinese version
-├── CONTRIBUTING.md    # Contribution guide
+├── LICENSE
+├── README.md
+├── README_zh.md
+├── CONTRIBUTING.md
 ├── .gitignore
-├── references/       # Templates and schemas
-│   └── ...
-└── scripts/          # Helper scripts (if any)
-    └── ...
+├── references/       # Field mapping templates, format examples
+└── tests/
 ```
-
-## Configuration
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `API_KEY` | Yes | API key for the service |
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
-
----
-
-Powered by [MiniMax](https://minimax.io).
+MIT License — see [LICENSE](LICENSE).
